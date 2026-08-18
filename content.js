@@ -138,38 +138,27 @@ const modifyYoutubeUI = () => {
         return;
       }
 
-      // Top controls
-      document.querySelectorAll("ytd-shorts-player-controls").forEach((el) => {
-        el.style.display = enabled ? "none" : "flex";
-      });
+      // Top controls (YouTube's own play/pause/volume/CC buttons, plus the
+      // new desktop controls host that holds the scrubber/progress bar)
+      document
+        .querySelectorAll(
+          "ytd-shorts-player-controls, desktop-shorts-player-controls"
+        )
+        .forEach((el) => {
+          el.style.display = enabled ? "none" : "flex";
+        });
 
       // Red progress bar
       document
         .querySelectorAll("yt-progress-bar")
         .forEach((el) => (el.style.display = enabled ? "none" : "flex"));
 
-      // Audio track info
-      document
-        .querySelectorAll("reel-sound-metadata-view-model")
-        .forEach((el) => {
-          el.style.display = hideTrack ? "none" : "block";
-        });
-
-      // Weird suggested search button
+      // Weird suggested search / effect badge
       document
         .querySelectorAll("yt-shorts-suggested-action-view-model")
         .forEach((el) => {
           el.style.display = hideSearchButton ? "none" : "block";
         });
-
-      // Metapanel: includes title, description, channel
-      // document
-      //   .querySelectorAll("yt-reel-metapanel-view-model")
-      //   .forEach((el) => {
-      //     if (hideChannel) {
-      //     el.parentElement.parentElement.style.pointerEvents = "none";
-      //     el.style.pointerEvents = "none";
-      //   });
 
       // Channel (handle + subscribe)
       document
@@ -185,18 +174,18 @@ const modifyYoutubeUI = () => {
           el.style.display = hideTitle ? "none" : "initial";
         });
 
-      // description
+      // description + music track. YouTube now renders both inside a single
+      // carousel element (formerly two separate elements:
+      // yt-reel-multi-format-link-view-model and reel-sound-metadata-view-model).
       document
-        .querySelectorAll("yt-reel-multi-format-link-view-model")
+        .querySelectorAll("yt-reel-carousel-view-model")
         .forEach((el) => {
-          el.style.display = hideDescription ? "none" : "block";
+          el.style.display = hideDescription || hideTrack ? "none" : "block";
         });
 
       // Metadata container at bottom (handle position/border/etc)
       document
-        .querySelectorAll(
-          ".metadata-container.ytd-reel-player-overlay-renderer"
-        )
+        .querySelectorAll(".ytReelPlayerOverlayViewModelMetadataContainer")
         .forEach((el) => {
           el.style.position = "relative";
           el.style.bottom = "40px";
